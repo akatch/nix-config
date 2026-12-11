@@ -1,5 +1,5 @@
 {
-  programs.claude-code = {
+  agents = {
     commands = {
       save-note = ''
         ---
@@ -124,18 +124,25 @@
 
         # Update Agent Configuration
 
-        Make changes to Claude's permissions, skills, or other global configuration parameters.
+        Make changes to agent permissions, skills, or other global configuration parameters.
 
         ## Rules
 
-        - Your configuration lives in ~/code/github.com/akatch/nix-config/home-manager/tools/claude
-        - `commands.nix` — slash commands and skills, each a nix `'''` string keyed by command name
-        - `permissions.nix` — `permissions.allow` / `ask` / `deny` lists. All permission
-          changes go here, not in `settings.nix`.
-        - `settings.nix` — `programs.claude-code.settings`: output style, hooks, thinking mode
-        - `skills.nix` — skill definitions kept outside `commands.nix`
-        - `mcp-servers.nix` — `programs.claude-code.mcpServers` entries
-        - `default.nix` — imports the above, plus `home.packages` and session variables
+        - Shared, agent-neutral configuration lives in ~/code/github.com/akatch/nix-config/home-manager/tools/agents
+          and is set through `agents.*` options; prefer it over agent-specific files
+          - `default.nix` — declares the `agents.*` options, shared `home.packages`, and imports the files below
+          - `context.nix` — `agents.context`, the shared global instructions
+          - `commands.nix` — `agents.commands`, slash commands, each a nix `'''` string keyed by command name
+          - `skills.nix` — `agents.skills`, skill definitions
+          - `permissions.nix` — `agents.permissions.allow` / `ask` / `deny` in Claude Code rule
+            syntax. All permission changes go here. Codex gets the `Bash(...)` rules as `prefix_rule`s.
+          - `hooks.nix` — `agents.preToolUse` guard scripts; they must handle both Claude and
+            Codex (`apply_patch`) payloads
+        - Shared MCP servers go in `programs.mcp.servers`; use per-agent files only when auth differs
+        - Agent adapters translate `agents.*` into each tool's options:
+          - `tools/claude/` — `settings.nix` (output style, thinking mode, hook mapping),
+            `mcp-servers.nix`, `default.nix` (Claude-only context)
+          - `tools/codex/default.nix` — rules, hooks, prompts, Codex-only MCP auth
         - MCP tool permissions are prefixed `mcp__<server>__<tool>`, where `<server>` is the
           server's registered name. The same upstream (e.g. Glean) can appear under several
           names, and each needs its own allow entry.

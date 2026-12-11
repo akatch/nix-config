@@ -1,6 +1,6 @@
 
 {
-  programs.claude-code = {
+  agents = {
     skills = {
       nix-run = ''
         ---

@@ -67,6 +67,8 @@ in {
   programs.codex = {
     enable = true;
     enableMcpIntegration = true;
+    # Codex writes project trust into config.toml; a store symlink is read-only.
+    mutableSettings = true;
 
     inherit (cfg) context skills;
 
@@ -84,11 +86,9 @@ in {
       })
       cfg.preToolUse;
 
-    # Claude expands ${GITHUB_PAT} inside headers; Codex reads the token from
-    # the named variable instead. https://learn.chatgpt.com/docs/extend/mcp
-    settings.mcp_servers.github = {
-      url = "https://api.githubcopilot.com/mcp";
-      bearer_token_env_var = "GITHUB_PAT";
+    settings = {
+      approval_policy = "on-request";
+      approvals_reviewer = "auto_review";
     };
   };
 

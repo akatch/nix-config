@@ -13,6 +13,7 @@
         "Bash(claude mcp list)"
         "Bash(column *)"
         "Bash(comm *)"
+        "Bash(curl -fsSL *)"
         "Bash(cut *)"
         "Bash(date *)"
         "Bash(diff *)"

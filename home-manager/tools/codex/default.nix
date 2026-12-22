@@ -89,6 +89,7 @@ in {
     settings = {
       approval_policy = "on-request";
       approvals_reviewer = "auto_review";
+      hooks.state."${config.home.homeDirectory}/${codexHome}/hooks.json:pre_tool_use:1:0".enabled = true;
     };
   };
 

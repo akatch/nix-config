@@ -68,7 +68,16 @@ in {
     enable = true;
     enableMcpIntegration = true;
 
-    inherit (cfg) context skills;
+    inherit (cfg) skills;
+
+    context = cfg.context + ''
+
+      # Command approvals
+
+      - When requesting escalated shell permissions, propose a reusable `prefix_rule` for commands with the same operation and risk.
+      - Include stable scope arguments such as the subcommand and registry, repository, or resource class. Omit one-off arguments such as a search term, branch, file, or issue number unless they constrain risk.
+      - For example, `nix search nixpkgs '^actionlint$'` should request `["nix", "search", "nixpkgs"]`.
+    '';
 
     rules.agents = lib.concatLines rules;
 

@@ -98,7 +98,9 @@ in {
     settings = {
       approval_policy = "on-request";
       approvals_reviewer = "auto_review";
+      cli_auth_credentials_store = "file";
       hooks.state."${config.home.homeDirectory}/${codexHome}/hooks.json:pre_tool_use:1:0".enabled = true;
+      mcp_oauth_credentials_store = "file";
     };
   };
 

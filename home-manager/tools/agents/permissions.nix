@@ -86,6 +86,7 @@
         "Bash(nix develop *)"
         "Bash(nix eval *)"
         "Bash(nix flake show *)"
+        "Bash(nix run *)"
         "Bash(nix why-depends *)"
         "Bash(nix-instantiate --eval *)"
         "Bash(nix-instantiate --parse *)"
